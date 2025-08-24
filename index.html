@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-04 js</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body>
+    <div class="2xl-container mx-auto">
+        <div class="w-[90%] mx-auto bg-[red] text-white p-4 rounded flex flex-col justify-center items-center gap-5 h-[100%]">
+            <h1 class="font-bold text-[2rem] text-center p-4 ">FETCHED DATA (OLD METHOD)</h1>
+            <button class="bg-blue-100 px-3 py-2 rounded text-[red] w-[20%] self-start"  id="btnfetch">Fetch</button>
+
+            <p class="w-[70%] bg-slate-600 hidden rounded-lg font-semibold text-[1rem] shadow-xl p-5" id="responsein">
+
+               
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        let btnfetch=document.getElementById("btnfetch")
+        let responsein=document.getElementById("responsein")
+
+
+
+
+       function fetching (){
+
+        fetch("https://baconipsum.com/api/?type=all").then((data)=>{
+            
+            return data.json()
+        }).then((resdata)=>{
+            console.log(resdata)
+             responsein.textContent= resdata
+        responsein.classList.remove("hidden")
+
+
+        })
+        
+        .catch((err)=>{
+            console.log(err)
+        })
+
+       }
+
+
+        btnfetch.addEventListener("click",()=>{
+            event.preventDefault()
+            console.log("working")
+
+        try{
+             
+          fetching()
+        
+
+
+        }catch(err){
+            console.log(err)
+        }
+
+
+        })
+
+
+      
+
+
+
+
+
+    </script>
+    
+</body>
+</html>
